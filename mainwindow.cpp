@@ -29,27 +29,35 @@ MainWindow::MainWindow(QWidget *parent)
     pw_paintWindow = new PaintWindow();
 
     connect(pb_rectangle, &QPushButton::clicked, [=](){
+        setCursor(Qt::ArrowCursor);
        pw_paintWindow->setCurrentMode(paintMode::rectangle);
     });
     connect(pb_triangle, &QPushButton::clicked, [=](){
+        setCursor(Qt::ArrowCursor);
        pw_paintWindow->setCurrentMode(paintMode::triangle);
     });
     connect(pb_circle, &QPushButton::clicked, [=](){
+        setCursor(Qt::ArrowCursor);
        pw_paintWindow->setCurrentMode(paintMode::circle);
     });
     connect(pb_moving, &QPushButton::clicked, [=](){
-       pw_paintWindow->setCurrentMode(paintMode::moving);
+        setCursor(Qt::OpenHandCursor);
+        pw_paintWindow->setCurrentMode(paintMode::moving);
     });
     connect(pb_delete, &QPushButton::clicked, [=](){
+        setCursor(Qt::ArrowCursor);
         pw_paintWindow->setCurrentMode(paintMode::deletePic);
     });
     connect(pb_connection, &QPushButton::clicked, [=](){
+        setCursor(Qt::ArrowCursor);
         pw_paintWindow->setCurrentMode(paintMode::connection);
     });
     connect(pb_save, &QPushButton::clicked, [=](){
+        setCursor(Qt::ArrowCursor);
         pw_paintWindow->save();
     });
     connect(pb_load, &QPushButton::clicked, [=](){
+        setCursor(Qt::ArrowCursor);
         pw_paintWindow->load();
     });
 

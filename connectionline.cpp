@@ -1,6 +1,5 @@
 #include "connectionline.h"
 
-
 ConnectionLine::ConnectionLine(Shape *first, Shape *second)
 {
     shapes.first = first;

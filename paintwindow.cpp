@@ -160,15 +160,21 @@ void PaintWindow::mousePressEvent(QMouseEvent *event)
         }
         if(!clickedShape)
         {
+            clearSettings();
+            update();
             return;
         }
         if(!firstShape)
         {
             firstShape = clickedShape;
+            m_currentBottomRightPoint = event->pos();
+            update();
             return;
         }
         if(firstShape == clickedShape)
         {
+            clearSettings();
+            update();
             return;
         }
         connectionList.push_back(std::make_unique<ConnectionLine>(firstShape, clickedShape));
@@ -223,6 +229,14 @@ void PaintWindow::mouseMoveEvent(QMouseEvent *event)
     {
         m_currentBottomRightPoint = event->pos();
         break;
+    }
+    case connection:
+    {
+        if(firstShape)
+        {
+            m_currentBottomRightPoint = event->pos();
+            break;
+        }
     }
     case moving:
     {
@@ -280,6 +294,12 @@ void PaintWindow::paintEvent(QPaintEvent *event)
     for(auto &con : connectionList)
     {
         con->draw(painter);
+    }
+    if(firstShape)
+    {
+        auto first = firstShape->getPoints();
+        QPoint point1 = QPoint((first.first.x() + first.second.x())/2, (first.first.y() + first.second.y())/2);
+        painter.drawLine(point1, m_currentBottomRightPoint);
     }
     if(!m_currentMovingShape)
     {

@@ -7,6 +7,9 @@
 class ConnectionLine
 {
 public:
+
+    ConnectionLine(Shape* first);
+
     ConnectionLine(Shape* first, Shape* second);
 
     void draw(QPainter &painter);
