@@ -187,6 +187,7 @@ void PaintWindow::mousePressEvent(QMouseEvent *event)
         {
             if(shapeList[i]->containsPoint(event->pos()))
             {
+                startedMoving();
                 movingShapeIndex = i;
                 break;
             }
@@ -261,6 +262,10 @@ void PaintWindow::mouseMoveEvent(QMouseEvent *event)
 void PaintWindow::mouseReleaseEvent(QMouseEvent *event)
 {
     lastMovingPoint = QPoint();
+    if(movingShapeIndex != -1)
+    {
+        stoppedMoving();
+    }
     movingShapeIndex = -1;
     if(!m_currentMovingShape)
     {
@@ -312,6 +317,10 @@ void PaintWindow::paintEvent(QPaintEvent *event)
 void PaintWindow::clearSettings()
 {
     lastMovingPoint = QPoint();
+    if(movingShapeIndex != -1)
+    {
+        stoppedMoving();
+    }
     movingShapeIndex = -1;
     firstShape = nullptr;
     m_currentMovingShape = nullptr;

@@ -61,6 +61,13 @@ MainWindow::MainWindow(QWidget *parent)
         pw_paintWindow->load();
     });
 
+    connect(pw_paintWindow, &PaintWindow::startedMoving, [=](){
+        setCursor(Qt::ClosedHandCursor);
+    });
+    connect(pw_paintWindow, &PaintWindow::stoppedMoving, [=](){
+        setCursor(Qt::OpenHandCursor);
+    });
+
     hb_buttonLayout->addWidget(pb_rectangle);
     hb_buttonLayout->addWidget(pb_triangle);
     hb_buttonLayout->addWidget(pb_circle);

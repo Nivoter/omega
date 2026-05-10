@@ -49,6 +49,9 @@ protected:
     std::vector<std::unique_ptr<ConnectionLine>> connectionList = {};
 signals:
 
+    void startedMoving();
+    void stoppedMoving();
+
 };
 
 #endif // QPAINTWINDOW_H
